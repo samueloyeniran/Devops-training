@@ -1,0 +1,25 @@
+Scenario 2: Access Denied – Permission Restoration Report
+1. Introduction
+This report documents the investigation and resolution of a Linux backup system failure caused by incorrect file and directory permissions. The system is designed to archive sensitive reporting data and encrypt it using a private application key.
+2. Problem Description
+The backup system failed due to Permission denied errors affecting secure_data and keys directories.
+Observed errors included:
+./setup.sh: line 7: secure_data/q1_report.csv: Permission denied
+./setup.sh: line 11: keys/app_key.pem: Permission denied
+3. Investigation Process
+Directory permissions were checked using ls -l. It was discovered that secure_data and keys had incorrect permissions preventing file creation and access.
+Root cause: The directories lacked write (w) and execute (x) permissions required for file creation and traversal.
+4. Solution Implemented
+The following fixes were applied:
+chmod 755 secure_data
+chmod 755 keys
+chmod 755 scripts
+chmod 755 scripts/backup.sh
+chmod 600 keys/app_key.pem
+5. Reason for Permission Choices
+755 allows directory access and file creation where needed.
+600 restricts sensitive key file access to owner only.
+6. Outcome
+After applying fixes, the backup script executed successfully without errors and data backup completed.
+7. Conclusion
+The issue was caused by incorrect Linux permissions. Proper chmod configuration restored system functionality and secured sensitive files.
